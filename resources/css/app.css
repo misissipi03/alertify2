@@ -1,0 +1,115 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/chakra-petch/latin-500.css';
+@import '@fontsource/chakra-petch/latin-600.css';
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+@import './map.css';
+@import './motion.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        color-scheme: dark;
+        scroll-padding-top: 6rem;
+    }
+
+    body {
+        @apply bg-ink text-frost font-sans antialiased;
+    }
+
+    h1, h2, h3 {
+        @apply font-display font-semibold;
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 2px solid theme('colors.signal.DEFAULT');
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background: theme('colors.signal.DEFAULT');
+        color: theme('colors.ink');
+    }
+}
+
+/* Severity colours, picked up by .tag, .glyph and the map pins through --sev.
+   Outside @layer: the names are built at runtime, so Tailwind would drop them. */
+.sev-critical { --sev: theme('colors.critical'); }
+.sev-high { --sev: theme('colors.high'); }
+.sev-medium { --sev: theme('colors.medium'); }
+.sev-low { --sev: theme('colors.low'); }
+.sev-done { --sev: theme('colors.mist'); }
+
+@layer components {
+    .shell {
+        @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .panel {
+        @apply bg-panel border border-line rounded-2xl;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold leading-none whitespace-nowrap transition duration-200;
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+    .btn:disabled {
+        @apply opacity-60 cursor-progress;
+    }
+
+    .btn-primary {
+        @apply bg-signal text-ink hover:bg-white;
+    }
+
+    .btn-ghost {
+        @apply border border-line bg-panel text-frost hover:border-signal hover:text-signal;
+    }
+
+    .btn-danger {
+        @apply border border-line text-critical hover:bg-critical hover:border-critical hover:text-ink;
+    }
+
+    .btn-sm {
+        @apply px-3 py-2 text-sm rounded-lg;
+    }
+
+    .label {
+        @apply block text-sm font-medium text-frost mb-2;
+    }
+
+    .hint {
+        @apply text-sm text-mist;
+    }
+
+    .field {
+        @apply block w-full rounded-xl border-line bg-deck text-frost placeholder:text-mist px-4 py-3 transition-colors duration-200 focus:border-signal focus:ring-signal;
+    }
+
+    select.field {
+        @apply pr-10;
+    }
+
+    .tag {
+        @apply inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold whitespace-nowrap;
+        color: var(--sev, theme('colors.signal.DEFAULT'));
+        background: color-mix(in srgb, var(--sev, theme('colors.signal.DEFAULT')) 14%, transparent);
+    }
+
+    .glyph {
+        @apply inline-grid place-items-center shrink-0 rounded-xl w-11 h-11;
+        color: var(--sev, theme('colors.signal.DEFAULT'));
+        background: color-mix(in srgb, var(--sev, theme('colors.signal.DEFAULT')) 14%, transparent);
+    }
+
+    .glyph svg {
+        @apply w-6 h-6;
+    }
+}

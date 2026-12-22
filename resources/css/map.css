@@ -1,0 +1,104 @@
+.leaflet-container { background: #0c131e; font: inherit; }
+
+/* Turns the standard OpenStreetMap tiles into a dark base map. */
+.leaflet-tile-pane { filter: invert(1) hue-rotate(190deg) saturate(.3) brightness(.95) contrast(.88); }
+
+.leaflet-bar a,
+.leaflet-bar a:hover { background: #111a28; color: #e8eff8; border-color: #22304a; }
+.leaflet-touch .leaflet-bar { border: 1px solid #22304a; border-radius: .75rem; overflow: hidden; }
+.leaflet-container .leaflet-control-attribution { background: rgb(7 11 18 / .8); color: #93a4bd; }
+.leaflet-container .leaflet-control-attribution a { color: #e8eff8; }
+
+/* Pin: the icon says what happened, the colour says how serious it is. */
+.pin { --size: 40px; position: relative; width: var(--size); height: 50px; color: var(--sev); }
+
+.pin-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    background: var(--sev);
+    color: #070b12;
+    border: 2px solid #070b12;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 6px 14px rgb(0 0 0 / .5);
+    transition: transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.pin-body svg { width: 22px; height: 22px; transform: rotate(45deg); }
+.leaflet-marker-icon:hover .pin-body,
+.leaflet-marker-icon:focus-visible .pin-body,
+.pin.is-active .pin-body { transform: rotate(-45deg) scale(1.16); }
+
+/* Only live, serious reports pulse, so movement always means danger. */
+.pin.is-urgent::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 26px;
+    height: 14px;
+    margin-left: -13px;
+    border: 2px solid var(--sev);
+    border-radius: 50%;
+    animation: pin-pulse 1.8s ease-out infinite;
+}
+
+@keyframes pin-pulse {
+    from { transform: scale(.3); opacity: 1; }
+    to { transform: scale(2.4); opacity: 0; }
+}
+
+.pin.is-active .pin-body { border-color: #fff; box-shadow: 0 0 0 5px rgb(255 255 255 / .25), 0 6px 14px rgb(0 0 0 / .5); }
+
+.pin.is-done .pin-body { background: #2a3a55; color: #b8c6da; }
+
+.pin-check {
+    position: absolute;
+    top: -4px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3df5a6;
+    color: #070b12;
+    font: 700 11px/1 sans-serif;
+}
+
+.cluster {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #0c131e;
+    border: 3px solid var(--sev);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--sev) 22%, transparent);
+    color: #e8eff8;
+    font: 600 1rem/1 'Chakra Petch', sans-serif;
+}
+
+.leaflet-popup-content-wrapper { padding: 0; overflow: hidden; border: 1px solid #2c3d5c; border-radius: 1rem; background: #111a28; color: #e8eff8; box-shadow: 0 20px 50px rgb(0 0 0 / .6); }
+.leaflet-popup-tip { background: #111a28; }
+.leaflet-container a.leaflet-popup-close-button { top: .6rem; right: .6rem; color: #e8eff8; z-index: 1; }
+.leaflet-popup-content { width: 290px !important; margin: 0; font-size: .9rem; line-height: 1.5; }
+.leaflet-popup-content p { margin: 0; }
+
+.report-card-head { display: flex; gap: .75rem; align-items: center; padding: 1rem 2.25rem 1rem 1rem; background: color-mix(in srgb, var(--sev) 16%, #111a28); border-bottom: 2px solid var(--sev); }
+.report-card-title { font: 600 1.15rem/1.2 'Chakra Petch', sans-serif; }
+.report-card-place { color: #b8c6da; }
+.report-card-photo { display: block; width: 100%; height: 130px; object-fit: cover; }
+.report-card-body { display: grid; gap: .75rem; padding: 1rem; }
+.report-card-meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; color: #93a4bd; }
+.report-card-meaning { color: var(--sev); font-weight: 600; }
+.report-card-text { overflow-wrap: anywhere; }
+.report-card-advice { padding: .7rem .8rem; border-radius: .7rem; background: #182336; }
+.report-card-advice strong { display: block; }
+.leaflet-container a.report-card-link { display: block; text-align: center; padding: .6rem; border-radius: .7rem; background: #3df5a6; color: #070b12; font-weight: 600; text-decoration: none; }
+.leaflet-container a.report-card-link:hover { background: #fff; }
